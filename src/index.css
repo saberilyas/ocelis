@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --color-ocean: #0a3d45;
+  --color-ocean-2: #0f4f59;
+  --color-aqua: #2bb3b1;
+  --color-aqua-2: #1f9896;
+  --color-foam: #eaf7f6;
+  --color-mist: #f6fbfb;
+  --color-mustard: #f2b134;
+  --color-mustard-2: #e09d1c;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--color-mist);
+  color: var(--color-ocean);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Carrelage métro (faïence) */
+.subway {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(#d7ecea 1px, transparent 1px),
+    linear-gradient(90deg, #d7ecea 1px, transparent 1px);
+  background-size: 48px 24px, 48px 48px;
+}
+
+@keyframes drip { 0% { transform: translateY(0); opacity: 0 } 15% { opacity: 1 } 100% { transform: translateY(150px); opacity: 0 } }
+.drip { animation: drip 1.6s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .drip { animation: none; }
+  html { scroll-behavior: auto; }
+}
