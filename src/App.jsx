@@ -459,7 +459,7 @@ function Footer() {
         <div className="flex flex-wrap gap-x-6 gap-y-2">{services.map((s) => <a key={s.id} href={`#${s.id}`} className="hover:text-white">{s.title}</a>)}</div>
       </div>
       <div className="border-t border-white/10 py-5 text-center text-xs text-white/40">
-        © {new Date().getFullYear()} {BRAND} — Site de démonstration réalisé par Ilyass SABER
+        <DevCredit prefix={`© ${new Date().getFullYear()} ${BRAND} — `} />
       </div>
     </footer>
   )
@@ -481,5 +481,25 @@ export default function App() {
       </main>
       <Footer />
     </>
+  )
+}
+
+/* ---------- Mention de création (auteur + contacts) ---------- */
+function DevCredit({ prefix = '', accent = 'text-white/80' }) {
+  const pill = 'inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 font-semibold text-white/85 transition hover:bg-white/20'
+  return (
+    <span className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+      <span>{prefix}Site conçu et développé par <strong className={`font-semibold ${accent}`}>Ilyass SABER</strong> · site de démonstration</span>
+      <span className="inline-flex gap-2">
+        <a href="https://wa.me/212623160943" target="_blank" rel="noopener noreferrer" className={pill}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12c0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2A11.8 11.8 0 0 0 12 .1C5.5.1.2 5.4.2 11.9c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.4-8.3z"/></svg>
+          WhatsApp
+        </a>
+        <a href="https://www.linkedin.com/in/saberilyass/" target="_blank" rel="noopener noreferrer" className={pill}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#5aa9ff" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+          LinkedIn
+        </a>
+      </span>
+    </span>
   )
 }
